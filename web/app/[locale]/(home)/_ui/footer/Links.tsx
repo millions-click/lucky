@@ -1,10 +1,10 @@
 import {
-  IconSet,
-  GithubIcon,
-  XIcon,
-  TelegramIcon,
   DexScreenerIcon,
+  GithubIcon,
+  IconSet,
   JupiterIcon,
+  TelegramIcon,
+  XIcon,
 } from '@/ui/icons';
 
 const { Icon } = IconSet({
@@ -28,12 +28,15 @@ const LINKS = [
   { name: 'x', href: `https://x.com/${NEXT_PUBLIC_X_USERNAME}` },
   { name: 'telegram', href: `https://t.me/${NEXT_PUBLIC_TELEGRAM_USERNAME}` },
   { name: 'dex', href: `https://dexscreener.com/solana/${NEXT_PUBLIC_DEX_ID}` },
-  { name: 'jup', href: `https://jup.ag/swap/SOL-${NEXT_PUBLIC_CA}` },
+  {
+    name: 'jup',
+    href: `https://jup.ag/swap?sell=${NEXT_PUBLIC_CA}&buy=So11111111111111111111111111111111111111112`,
+  },
 ];
 
 export function Links() {
   return (
-    <div className="flex flex-col-reverse lg:flex-row lg:gap-4 text-white bg-base-300/20 p-2 xs:p-4 rounded-box">
+    <div className="flex flex-col-reverse p-2 text-white lg:flex-row lg:gap-4 bg-base-300/20 xs:p-4 rounded-box">
       {LINKS.map(({ name, href }) => (
         <a
           key={name}
@@ -43,7 +46,7 @@ export function Links() {
         >
           <Icon
             name={name}
-            className="pointer-events-none w-8 h-8 text-white fill-white"
+            className="w-8 h-8 text-white pointer-events-none fill-white"
           />
         </a>
       ))}
